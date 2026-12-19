@@ -6,7 +6,7 @@ Guidance for coding agents working in `parsarazor/url-shortener` (Go module `git
 
 ### CI checks (`.github/workflows/ci.yml`)
 
-Required check name on push to `main` and pull requests: **`Build, vet & test`** (Go `1.26.11`).
+Required check name on push to `main` and pull requests: **`Build, vet & test`** (Go `1.26.12`).
 
 ```sh
 go build ./...
@@ -74,7 +74,7 @@ Root config files: `.github/workflows/ci.yml`, `Makefile`, `Dockerfile`, `Docker
 
 ## Conventions
 
-- **Go version:** `go 1.26.0`, `toolchain go1.26.11` (`go.mod`); CI pins `1.26.11`.
+- **Go version:** `go 1.26.0`, `toolchain go1.26.12` (`go.mod`); CI pins `1.26.12` (`Dockerfile` and `Dockerfile.prod` still use `golang:1.26.11-alpine`).
 - **Commit style:** short sentence-case imperative subjects (e.g., `Harden auth, add prod migrations and readiness probe, bump Go to 1.26.11`, `Bump gofiber/fiber/v2 to v2.52.9`, `Fix production-readiness review findings`), occasionally scoped (`restructure: ...`).
 - **Formatting:** standard `gofmt` (`gofmt -l .` must be empty).
 - **Architecture:** hexagonal ports & adapters wired through `internal/service` facades into `cmd/*/main.go`.
@@ -108,7 +108,7 @@ Root config files: `.github/workflows/ci.yml`, `Makefile`, `Dockerfile`, `Docker
 - **Known drift & quirks:**
   - `make test-unit` runs `go test ./internal/...`, which has no `*_test.go` files; unit tests live in `tests/unit/` and `cmd/migrate/main_test.go`.
   - `Makefile` uses `docker-compose` (v1), while `README.md` uses `docker compose` (v2) for production.
-  - `README.md` is outdated in a few places: it mentions Go 1.21+, Viper, and `tests/mocks/`, and says core does not depend on GORM, whereas the repo uses Go 1.26 (`toolchain go1.26.11`), `godotenv`, has no `tests/mocks/`, and `internal/core/usecase/auth_usecase.go` imports `gorm.io/gorm` for `gorm.ErrRecordNotFound`.
+  - `README.md` is outdated in a few places: it mentions Go 1.21+, Viper, and `tests/mocks/`, and says core does not depend on GORM, whereas the repo uses Go 1.26 (`toolchain go1.26.12`), `godotenv`, has no `tests/mocks/`, and `internal/core/usecase/auth_usecase.go` imports `gorm.io/gorm` for `gorm.ErrRecordNotFound`.
   - `internal/utils/validator.go`: `ValidateMinLength` and `ValidateMaxLength` format bounds via `string(rune(n+'0'))`, which only works for single-digit bounds (`0`–`9`).
   - `tests/integration/url_test.go`: `TestClickCounting` sleeps 100ms and only asserts `click_count >= 0`.
   - `internal/repository/url_repository.go`: `FindByShortCode` already filters `is_active = true`; deactivated URLs return `404` on redirect.
